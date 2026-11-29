@@ -1,18 +1,28 @@
 type NavigationLinkType = {
   href: string;
   text: string;
+  active?: boolean;
+  large?: boolean;
   handleClick?: () => void;
 };
 
-export default function NavigationLink({ href, text, handleClick }: NavigationLinkType) {
+export default function NavigationLink({ href, text, active = false, large = false, handleClick }: NavigationLinkType) {
   return (
-    <li onClick={handleClick} className="cursor-pointer list-none">
+    <li className="list-none">
       <a
         href={href}
-        className="font-semibold text-accent hover:text-accent/70 transition-colors duration-150 relative group text-sm"
+        onClick={handleClick}
+        aria-current={active ? "location" : undefined}
+        className={`font-semibold text-accent relative group inline-block py-1 ${
+          large ? "text-2xl" : "text-sm"
+        }`}
       >
         {text}
-        <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-secondary group-hover:w-full transition-all duration-200 rounded-full" />
+        <span
+          className={`absolute -bottom-0.5 left-0 h-0.5 bg-accent rounded-full transition-all duration-300 ${
+            active ? "w-full" : "w-0 group-hover:w-full"
+          }`}
+        />
       </a>
     </li>
   );

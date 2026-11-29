@@ -9,7 +9,7 @@ const AttentionStatus = () => {
     try {
       const res = await fetch("https://backend-cerrajeria.vercel.app/api/service");
       const data = await res.json();
-      setServicioActivo(data.servicio ?? false); // <- usar data.servicio
+      setServicioActivo(data.servicio ?? false);
     } catch (err) {
       console.error("Error fetching status:", err);
     }
@@ -21,16 +21,28 @@ const AttentionStatus = () => {
     return () => clearInterval(interval);
   }, []);
 
-  if (servicioActivo === null) return <div>Cargando...</div>;
+  const loading = servicioActivo === null;
 
   return (
-    <div className="bg-black text-white px-2 pr-3 py-1 rounded-full text-sm flex items-center gap-2 cursor-pointer">
-      <p>{servicioActivo ? "Técnicos disponibles" : "Técnicos ocupados"}</p>
-      <div
-        className={`h-[10px] w-[10px] rounded-full ${
-          servicioActivo ? "bg-green-400 animate-pulse" : "bg-red-400 animate-pulse"
-        }`}
-      ></div>
+    <div
+      role="status"
+      className="bg-black/80 backdrop-blur text-white pl-3 pr-4 py-1.5 rounded-full text-sm flex items-center gap-2 ring-1 ring-white/10"
+    >
+      <span className="relative flex h-2.5 w-2.5">
+        {!loading && (
+          <span
+            className={`absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping ${
+              servicioActivo ? "bg-green-400" : "bg-red-400"
+            }`}
+          />
+        )}
+        <span
+          className={`relative inline-flex h-2.5 w-2.5 rounded-full ${
+            loading ? "bg-gray-400" : servicioActivo ? "bg-green-400" : "bg-red-400"
+          }`}
+        />
+      </span>
+      <span>{loading ? "Consultando disponibilidad…" : servicioActivo ? "Técnicos disponibles" : "Técnicos ocupados"}</span>
     </div>
   );
 };

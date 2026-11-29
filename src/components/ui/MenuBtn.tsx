@@ -1,27 +1,25 @@
-import cross from "../../../public/cross.svg";
-import menu from "../../../public/menu.svg";
-import Image from "next/image";
-const Cross = ({ handleClick }: any) => {
-  return (
-    <div onClick={handleClick} className="h-8 w-8 sm:hidden">
-      <Image src={cross} alt="croos image"></Image>
-    </div>
-  );
+"use client";
+import { motion } from "framer-motion";
+
+type MenuBtnProps = {
+  open: boolean;
+  onToggle: () => void;
 };
-const Burger = ({ handleClick }: any) => {
+
+/** Botón hamburguesa que se transforma en cruz. */
+export default function MenuBtn({ open, onToggle }: MenuBtnProps) {
+  const bar = "block absolute left-2 right-2 h-0.5 bg-accent rounded-full";
   return (
-    <div onClick={handleClick} className="h-8 w-8 sm:hidden">
-      <Image src={menu} alt="burger image"></Image>
-    </div>
-  );
-};
-export default function MenuBtn({ state, setState }: any) {
-  const handleClick = () => {
-    return setState(!state);
-  };
-  return state ? (
-    <Burger handleClick={handleClick}></Burger>
-  ) : (
-    <Cross handleClick={handleClick}></Cross>
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-label={open ? "Cerrar menú" : "Abrir menú"}
+      aria-expanded={open}
+      className="relative h-11 w-11 sm:hidden"
+    >
+      <motion.span className={bar} style={{ top: 14 }} animate={open ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }} />
+      <motion.span className={bar} style={{ top: 21 }} animate={{ opacity: open ? 0 : 1 }} />
+      <motion.span className={bar} style={{ top: 28 }} animate={open ? { rotate: -45, y: -7 } : { rotate: 0, y: 0 }} />
+    </button>
   );
 }

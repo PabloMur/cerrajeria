@@ -9,4 +9,12 @@ body {
 
 html {
   scroll-behavior: smooth;
+  /* La barra de navegación es fija: que los anclas no queden tapados */
+  scroll-padding-top: 72px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
